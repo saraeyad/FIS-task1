@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
       icon.classList.add("fa-times");
     } else {
       icon.classList.remove("fa-times"); // اضافة ال x والغائها
-      icon.classList.add("fa-bars");
+      icon.classList.add("fa-bars"); // اضافة ال 3 خطوط والغائها
     }
   });
 
