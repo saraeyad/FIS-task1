@@ -35,14 +35,6 @@ html {
   margin-right: 25px;
 }
 
-/* Top Navigation */
-/* nav.top-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-} */
-
 nav.top-nav .nav-links {
   display: flex;
   list-style: none;
@@ -89,11 +81,6 @@ nav.top-nav .nav-links li ul.dropdown {
 nav.top-nav .nav-links li:hover > ul.dropdown {
   display: block;
 }
-
-/* nav.top-nav .nav-links li ul.dropdown li {
-  padding: 0;
-} */
-
 nav.top-nav .nav-links li ul.dropdown li a {
   display: block;
   color: #483680;
@@ -145,13 +132,7 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
 }
 
 /* ========= RESPONSIVE STYLES ========= */
-
-/* Tablet and below - When nav items start to wrap */
 @media (max-width: 1200px) {
-  .container {
-    gap: 2rem;
-  }
-
   nav.top-nav .nav-links {
     gap: 20px;
   }
@@ -190,7 +171,7 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
   }
 
   nav.top-nav.active {
-    max-height: 400px;
+    max-height: 600px;
   }
 
   nav.top-nav .nav-links {
@@ -215,7 +196,8 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
   nav.top-nav .nav-links > li > a {
     display: block;
     padding: 15px 20px;
-    font-size: 16px;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   /* Mobile dropdown styles */
@@ -236,15 +218,15 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
 
   nav.top-nav .nav-links li ul.dropdown li a {
     padding: 12px 40px;
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 
 /* Small tablets - Hide some social icons */
 @media (max-width: 768px) {
-  .social-links .social-icon-link:not(.translate-icon) {
+  /* .social-links .social-icon-link:not(.translate-icon) {
     display: none;
-  }
+  } */
 
   .social-links {
     gap: 10px;
@@ -323,6 +305,7 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
 .breadcrumb a {
   color: #cdbfed;
   text-decoration: none;
+  font-weight: 550;
   transition: color 0.3s ease;
 }
 
@@ -383,12 +366,6 @@ label {
   color: #483680;
   gap: 8px;
 }
-
-.section-icon {
-  font-size: 26px;
-  color: #ff963c;
-}
-
 /* Form Row */
 .form-row {
   display: flex;

@@ -14,50 +14,14 @@ document.addEventListener("DOMContentLoaded", function () {
       icon.classList.remove("fa-bars");
       icon.classList.add("fa-times");
     } else {
-      icon.classList.remove("fa-times"); // اضافة ال x والغائها
-      icon.classList.add("fa-bars"); // اضافة ال 3 خطوط والغائها
-    }
-  });
-
-  // Handle dropdown clicks on mobile
-  if (window.innerWidth <= 1024) {
-    const dropdownParents = document.querySelectorAll(
-      ".nav-links > li:has(ul.dropdown)"
-    );
-
-    dropdownParents.forEach((parent) => {
-      const link = parent.querySelector("> a");
-
-      link.addEventListener("click", function (e) {
-        if (window.innerWidth <= 1024) {
-          e.preventDefault();
-          parent.classList.toggle("active");
-        }
-      });
-    });
-  }
-
-  // Close mobile menu when clicking outside
-  document.addEventListener("click", function (event) {
-    const isClickInsideNav = topNav.contains(event.target);
-    const isClickOnToggle = navToggle.contains(event.target);
-
-    if (
-      !isClickInsideNav &&
-      !isClickOnToggle &&
-      topNav.classList.contains("active")
-    ) {
-      topNav.classList.remove("active");
-      const icon = navToggle.querySelector("i");
-      icon.classList.remove("fa-times");
+      icon.classList.remove("fa-times"); // addeding the X ICON AND REMOVING it
       icon.classList.add("fa-bars");
     }
   });
-
   // Handle window resize
   let resizeTimer;
   window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
+    // clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       if (window.innerWidth > 1024 && topNav.classList.contains("active")) {
         topNav.classList.remove("active");
@@ -76,13 +40,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const fileLabel = document.querySelector(".file-upload-label");
   const fileText = document.querySelector(".file-upload-text");
 
-  // Handle file upload display
+  //Handle file upload display
   if (fileInput) {
     fileInput.addEventListener("change", function () {
       if (this.files && this.files[0]) {
         const fileName = this.files[0].name;
         fileText.textContent = fileName;
-        fileLabel.style.borderColor = "#ff963c";
       }
     });
   }
@@ -108,44 +71,28 @@ document.addEventListener("DOMContentLoaded", function () {
       alert("تم إرسال طلبك بنجاح! سنتواصل معك قريباً");
       form.reset();
       fileText.textContent = "الرجاء إرفاق السيرة الذاتية";
-      fileLabel.style.borderColor = "#d9d9d9";
     });
   }
 });
+//Add animation on scroll for form elements
+const groups = document.querySelectorAll(".form-group-section");
 
-// Smooth scroll for breadcrumb links
-// document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-//   anchor.addEventListener("click", function (e) {
-//     e.preventDefault();
-//     const target = document.querySelector(this.getAttribute("href"));
-//     if (target) {
-//       target.scrollIntoView({
-//         behavior: "smooth",
-//         block: "start",
-//       });
-//     }
-//   });
-// });
-
-// Add animation on scroll for form elements
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -50px 0px",
-};
-
-const observer = new IntersectionObserver(function (entries) {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-    }
-  });
-}, observerOptions);
-
-// Observe form groups
-document.querySelectorAll(".form-group-section").forEach((group) => {
-  group.style.opacity = "0";
-  group.style.transform = "translateY(20px)";
-  group.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-  observer.observe(group);
+groups.forEach((el) => {
+  el.style.opacity = 0;
+  el.style.transform = "translateY(20px)";
+  el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
 });
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = "translateY(0)";
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+groups.forEach((el) => observer.observe(el));
