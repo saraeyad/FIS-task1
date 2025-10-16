@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Handle window resize
   let resizeTimer;
   window.addEventListener("resize", function () {
-    // clearTimeout(resizeTimer);
+    clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       if (window.innerWidth > 1024 && topNav.classList.contains("active")) {
         topNav.classList.remove("active");
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-
+      console.log("Form submitted");
       // Basic validation
       const fullName = document.getElementById("fullName").value.trim();
       const phoneNumber = document.getElementById("phoneNumber").value.trim();
