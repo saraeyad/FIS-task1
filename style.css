@@ -212,7 +212,6 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
     display: none;
   }
 
-  /* nav.top-nav .nav-links li:hover > ul.dropdown,*/
   nav.top-nav .nav-links li.show > ul.dropdown {
     display: block;
   }

@@ -7,7 +7,6 @@ function showModalMessage(title) {
 
   modal.style.display = "flex"; // إظهار المودال
 
-  // عند الضغط على الخلفية، تُغلق
   modal.addEventListener("click", function (e) {
     if (e.target === modal) {
       modal.style.display = "none";
@@ -19,7 +18,6 @@ function showModalMessage(title) {
     modal.style.display = "none";
   };
 
-  // إخفاء تلقائي بعد 4 ثوانٍ (اختياري)
   setTimeout(() => {
     modal.style.display = "none";
   }, 5000);
@@ -163,23 +161,6 @@ document.addEventListener("DOMContentLoaded", function () {
           "حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى."
         );
       }
-      //   const data = await response.json();
-
-      //   if (!response.ok) {
-      //     showModalMessage(`${data.message}`);
-      //     return;
-      //   }
-      //   showModalMessage("تم إرسال طلبك بنجاح!  ");
-      //   console.log("Response:", data);
-      //   // Reset form
-      //   form.reset();
-      //   fileText.textContent = "الرجاء إرفاق السيرة الذاتية";
-      // } catch (error) {
-      //   console.error("Error:", error);
-      //   showModalMessage(
-      //     "حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى."
-      //   );
-      // }
     });
   }
 });
@@ -205,7 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const data = await response.json();
-    //console.log(data.data[0]);
+    console.log(data.data[0]);
     data.data.forEach((place) => {
       const option = document.createElement("option");
       option.value = place.id || place.name;
