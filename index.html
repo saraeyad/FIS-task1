@@ -95,73 +95,73 @@
         <h2 class="form-title">
           لإرسال طلب انضمام لفريق المنتجين الرجاء تعبئة البيانات التالية
         </h2>
-        <form class="form" id="Form">
+        <form class="form" id="Form" autocomplete="off">
           <div class="form-group-section">
             <div class="form-group">
               <label for="fullName"
-                ><span class="section-icon">👤</span>البيانات الشخصية</label
+                ><span class="section-icon">👤</span>البيانات الشخصية</label 
               >
+              <div class="field">
               <input
                 type="text"
                 id="fullName"
                 name="fullName"
-                placeholder="* الاسم رباعي "
+                placeholder = " ">
+                <label for="fullname">الاسم الرباعي</label>
+                </div>
                 
-              />
+              
             </div>
           </div>
           <!-- Contact Information Section -->
           <div class="form-group-section">
+            <div>
             <label for="phoneNumber"
               ><span class="section-icon">📞</span>معلومات العنوان
               والاتصال</label
             >
-            <div class="form-row">
-              <div class="form-group">
+            <!-- <div class="form-row">
+              <div class="form-group"> -->
+                <div class="field">
                 <input
                   type="tel"
                   id="phoneNumber"
                   name="phoneNumber"
-                  placeholder="رقم الهاتف الخلوي *"
-                  
-                />
-              </div>
-              <div class="form-group">
-                <select id="location" name="location"  >
+                  placeholder=" ">
+                  <label for="phoneNumber">رقم الهاتف الخلوي</label>
+                  </div>
+                  </div>
+<!--                 
+              </div> -->
+              
+                <select id="location" name="location" >
                   <option value="" disabled selected> * مكان الإقامة </option>
-                  <option value="اريحا">اريحا</option>
-                  <option value="الأغوار الشمالية">الأغوار الشمالية</option>
-                  <option value="الخليل">الخليل</option>
-                  <option value="القدس">القدس</option>
-                  <option value="بيت لحم">بيت لحم</option>
-                  <option value="جنين">جنين</option>
-                  <option value="رام الله">رام الله</option>
-                  <option value="سلفيت">سلفيت</option>
-                  <option value="طوباس">طوباس</option>
-                  <option value="طولكرم">طولكرم</option>
-                  <option value="قلقيلية">قلقيلية</option>
-                  <option value="نابلس">نابلس</option>
                 </select>
-             </div>
+               
+             
             </div>
-          </div>
+          
 
           <!-- Educational and Professional Information Section -->
           <div class="form-group-section">
+            <div>
             <label for="experience"
               ><span class="section-icon">🎓</span>البيانات التعليمية والمهنية
             </label>
-            <div class="form-row">
-              <div class="form-group">
+            <!-- <div class="form-row"> -->
+            
+                 <div class="field">
                 <input
                   type="number"
                   id="experience"
                   name="experience"
-                  placeholder="* عدد سنوات الخبرة "
+                  placeholder=" "
                   min="0"
                 />
-              </div>
-              <div class="form-group">
+                <label for="experience"> عدد سنوات الخبرة</label>
+                </div>
+                </div>
+              
                 <div class="file-upload">
                   <label for="cv" class="file-upload-label">
                     <span class="file-upload-text"
@@ -177,8 +177,6 @@
                   />
                 </div>
               </div>
-            </div>
-          </div>
 
           <!-- Submit Button -->
           <div class="form-submit">
@@ -247,6 +245,7 @@
           </div>
           <div class="top-3">
             <div>
+            <div>
               <img
                 src="images/377671693905873.webp"
                 alt="baraka-logo"
@@ -254,8 +253,8 @@
                 height="100"
               />
             </div>
-
             <h2 >البركة موبايل</h2>
+            </div>
             <div class="footer-btn">
               <div class="footer-download-btn">
                 <div>
@@ -303,6 +302,14 @@
         <i class="fas fa-envelope"></i>
       </button>
     </div>
+    <!-- Modal Message Box -->
+    <div id="customModal" class="modal">
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <button id="closeModal">حسناً</button>
+      </div>
+    </div>
+
 
     <script src="script.js"></script>
   </body>

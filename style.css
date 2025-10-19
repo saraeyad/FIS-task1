@@ -78,9 +78,10 @@ nav.top-nav .nav-links li ul.dropdown {
   z-index: 9999;
 }
 
-nav.top-nav .nav-links li:hover > ul.dropdown {
+nav.top-nav .nav-links li.show > ul.dropdown {
   display: block;
 }
+
 nav.top-nav .nav-links li ul.dropdown li a {
   display: block;
   color: #483680;
@@ -211,8 +212,8 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
     display: none;
   }
 
-  nav.top-nav .nav-links li:hover > ul.dropdown,
-  nav.top-nav .nav-links li.active > ul.dropdown {
+  /* nav.top-nav .nav-links li:hover > ul.dropdown,*/
+  nav.top-nav .nav-links li.show > ul.dropdown {
     display: block;
   }
 
@@ -347,11 +348,6 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
 .form {
   margin: 0 auto;
 }
-
-.form-group-section {
-  margin-bottom: 30px;
-}
-
 .form-title {
   font-weight: 600;
   color: #483680;
@@ -361,64 +357,98 @@ nav.top-nav .nav-links li ul.dropdown li a:hover {
 
 label {
   font-size: 21px;
-  font-weight: 700;
-  margin: 40px 0 16px;
+  font-weight: 500;
   color: #483680;
-  gap: 8px;
-}
-/* Form Row */
-.form-row {
-  display: flex;
-  gap: 15px;
-  flex-wrap: nowrap;
-  margin-bottom: 20px;
+  gap: 5rem;
 }
 
-/* Form Groups */
-.form-group {
-  flex: 1 1 100%;
-  min-width: 230px;
+/*Form Groups*/
+.form-group-section {
+  margin-bottom: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.field {
+  margin: 15px 0;
+  position: relative;
+  border-radius: 20px;
+  padding: 0;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 90%;
+  display: block;
+  box-shadow: 0 4px 4px rgba(101, 83, 190, 0.1),
+    0 10px 20px rgba(168, 153, 230, 0.12);
+  border: 1.5px solid #d9d9d9;
+  background-color: transparent;
 }
 
-/* Inputs */
-.form-group input[type="text"],
-input[type="number"],
-input[type="tel"],
+.field input {
+  border: none;
+  outline: none;
+  /* font-size: 8px; */
+  padding: 12px 18px;
+  background-color: white;
+  width: 100%;
+  height: 45px;
+  border-radius: 20px;
+}
+
+.field label {
+  position: absolute;
+  right: 1em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 15px;
+  pointer-events: none;
+  transition: 0.2s ease all;
+  background: white;
+  padding: 0 4px;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  top: 0;
+  right: 0.8em;
+  font-size: 0.75em;
+  color: #5f329a;
+}
+
+.field:focus-within,
+select:focus {
+  border-color: #ff963c;
+  box-shadow: 0 6px 20px rgba(255, 150, 60, 0.2);
+}
+select {
+  margin-top: 3rem;
+  height: 50px;
+}
+
+/* تنسيق العناصر الأخرى */
 select,
 .file-upload-label {
   width: 90%;
-  max-width: 100%;
   display: block;
   padding: 12px 18px;
   font-size: 15px;
-  border-radius: 35px;
-  border: 1.5px solid #d9d9d9;
-  box-shadow: 0 4px 4px rgb(101 83 190 / 10%),
-    0 10px 20px rgb(168 153 230 / 12%);
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  box-shadow: 0 4px 4px rgba(101, 83, 190, 0.1),
+    0 10px 20px rgba(168, 153, 230, 0.12);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   color: #2b2a50;
   font-weight: 400;
+  background-color: white;
 }
 
-.form-group input[type="text"] {
-  width: 45%;
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
-
-.form-group input[type="text"]::placeholder,
-input[type="number"]::placeholder,
-input[type="tel"]::placeholder {
-  color: #b1a7d4;
-  text-align: right;
-}
-
-.form-group input[type="text"]:focus,
-input[type="number"]:focus,
-input[type="tel"]:focus,
-select:focus {
-  outline: none;
+select:hover {
   border-color: #ff963c;
-  box-shadow: 0 4px 4px rgb(255 150 60 / 40%), 0 10px 20px rgb(255 150 60 / 20%);
-  background-color: #fff;
+  box-shadow: 0 6px 20px rgba(255, 150, 60, 0.2);
 }
 
 #cv {
@@ -427,6 +457,7 @@ select:focus {
 
 .file-upload {
   position: relative;
+  margin-top: 3rem;
 }
 
 .file-upload-button {
@@ -450,13 +481,8 @@ select:focus {
   cursor: pointer;
 }
 
-.file-upload-label:hover {
-  border-color: #ff963c;
-  box-shadow: 0 6px 20px rgba(255, 150, 60, 0.2);
-}
-
 /* Form responsive */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .form-section {
     margin: 0 5%;
   }
@@ -466,8 +492,12 @@ select:focus {
     margin-bottom: 2rem;
   }
 
-  .form-row {
-    flex-wrap: wrap;
+  .form-group-section {
+    grid-template-columns: 1fr;
+  }
+  select,
+  .file-upload {
+    margin-top: 1rem;
   }
 
   .form-group input[type="text"] {
@@ -630,7 +660,7 @@ select:focus {
 }
 
 /* Footer responsive */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .site-footer {
     padding: 40px 20px;
   }
@@ -645,9 +675,23 @@ select:focus {
     gap: 15px;
     text-align: center;
   }
+  .top-3 {
+    display: flex;
+    gap: 5rem;
+  }
 
   .footer-legal {
     justify-content: center;
+  }
+}
+@media (max-width: 768px) {
+  .top-3 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .footer-download-btn {
+    width: 100%;
   }
 }
 
@@ -696,5 +740,77 @@ select:focus {
     width: 50px;
     height: 50px;
     font-size: 24px;
+  }
+}
+.modal {
+  display: none; /* مخفية في البداية */
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 42, 80, 0.6);
+  backdrop-filter: blur(2px);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+/* محتوى المربع */
+.modal-content {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+  color: #2b2a50;
+  animation: slideUp 0.4s ease;
+}
+
+/* عنوان ونص */
+.modal-content h2 {
+  color: #5f329a;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+/* زر الإغلاق */
+.modal-content button {
+  margin-top: px;
+  background-color: #5f329a;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.modal-content button:hover {
+  background-color: #ff963c;
+}
+
+/* أنيميشنات */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
